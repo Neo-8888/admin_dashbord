@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>SecureInsure Admin</h2>
+                </div>
+                <div class="admin-info">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="admin-details">
+                        <h3>Admin User</h3>
+                        <p>neo@motise.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#tickets" class="nav-item">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>All Tickets</span>
+                    <span class="badge" id="totalTicketsBadge">0</span>
+                </a>
+                <a href="#new" class="nav-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>New Tickets</span>
+                    <span class="badge new" id="newTicketsBadge">0</span>
+                </a>
+                <a href="#in-progress" class="nav-item">
+                    <i class="fas fa-spinner"></i>
+                    <span>In Progress</span>
+                    <span class="badge in-progress" id="progressTicketsBadge">0</span>
+                </a>
+                <a href="#resolved" class="nav-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Resolved</span>
+                    <span class="badge resolved" id="resolvedTicketsBadge">0</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Public Site</span>
+                </a>
+                <a href="#" id="logoutBtn" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Last login: <span id="lastLoginTime">Just now</span></p>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchTickets" placeholder="Search tickets...">
+                </div>
+                <div class="top-bar-actions">
+                    <button id="refreshTickets" class="btn-icon" title="Refresh Tickets">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button id="addTicket" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Ticket
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Dashboard Stats -->
+            <section class="stats-section">
+                <h1>Support Ticket Dashboard</h1>
+                <p>Manage all customer support tickets and claims in one place.</p>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalTickets">0</h3>
+                            <p>Total Tickets</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon new">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="newTicketsCount">0</h3>
+                            <p>New Tickets</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon progress">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="progressTicketsCount">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon resolved">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="resolvedTicketsCount">0</h3>
+                            <p>Resolved</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tickets Table -->
+            <section class="tickets-section">
+                <div class="section-header">
+                    <h2>All Support Tickets</h2>
+                    <div class="section-actions">
+                        <div class="filter-options">
+                            <select id="statusFilter">
+                                <option value="all">All Status</option>
+                                <option value="new">New</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                            <select id="priorityFilter">
+                                <option value="all">All Priority</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tickets-table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody">
+                            <!-- Tickets will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button id="prevPage" class="btn-icon" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button id="nextPage" class="btn-icon" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="items-per-page">
+                        <span>Items per page:</span>
+                        <select id="itemsPerPage">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Ticket Modal -->
+    <div id="ticketModal" class="modal hidden">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Ticket</h2>
+                <button id="closeTicketModal" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="ticketFormModal">
+                    <input type="hidden" id="ticketIdModal">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerNameModal">Customer Name *</label>
+                            <input type="text" id="customerNameModal" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmailModal">Customer Email *</label>
+                            <input type="email" id="customerEmailModal" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="policyNumberModal">Policy Number</label>
+                            <input type="text" id="policyNumberModal">
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketTypeModal">Ticket Type *</label>
+                            <select id="ticketTypeModal" required>
+                                <option value="">Select type</option>
+                                <option value="claim">Insurance Claim</option>
+                                <option value="question">General Question</option>
+                                <option value="billing">Billing Inquiry</option>
+                                <option value="coverage">Coverage Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="priorityModal">Priority</label>
+                            <select id="priorityModal">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="statusModal">Status</label>
+                            <select id="statusModal">
+                                <option value="new">New</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descriptionModal">Description *</label>
+                        <textarea id="descriptionModal" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminNotesModal">Admin Notes</label>
+                        <textarea id="adminNotesModal" rows="3" placeholder="Add internal notes here..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelTicketModal" class="btn-cancel">Cancel</button>
+                <button id="saveTicketModal" class="btn-primary">Save Ticket</button>
+                <button id="deleteTicketModal" class="btn-danger hidden">Delete Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Logout</h2>
+                <button id="closeLogoutModal" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="logout-icon">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <p>Are you sure you want to logout from the admin dashboard?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelLogout" class="btn-cancel">Cancel</button>
+                <button id="confirmLogout" class="btn-primary">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
